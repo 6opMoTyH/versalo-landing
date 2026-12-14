@@ -1,16 +1,550 @@
 ---
+const title = 'Versalo — Translate your Shopify store into 30 languages';
+const description =
+	'Versalo translates your Shopify store into 30 languages in one click. Products, checkout and SEO included. Starter plan $19/month.';
+const canonicalUrl = new URL('/', Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<script is:inline>window.dataLayer = window.dataLayer || [];</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#0f3d3e" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<style is:inline>
+			:root {
+				--ink: #14201f;
+				--muted: #4b5a58;
+				--bg: #fbfaf7;
+				--surface: #ffffff;
+				--brand: #0f3d3e;
+				--accent: #e8603c;
+				--accent-ink: #b23d1c;
+				--line: #e3e0d8;
+				--error: #b3261e;
+				--ok: #1f6f43;
+				--radius: 14px;
+				font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+				line-height: 1.55;
+				color: var(--ink);
+				background: var(--bg);
+				-webkit-text-size-adjust: 100%;
+			}
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				overflow-wrap: break-word;
+			}
+			img,
+			svg {
+				max-width: 100%;
+				height: auto;
+			}
+			a {
+				color: inherit;
+			}
+			.wrap {
+				width: 100%;
+				max-width: 68rem;
+				margin-inline: auto;
+				padding-inline: 1.25rem;
+			}
+			.skip {
+				position: absolute;
+				left: -9999px;
+			}
+			.skip:focus {
+				left: 1rem;
+				top: 1rem;
+				background: var(--surface);
+				padding: 0.5rem 0.75rem;
+				border-radius: 8px;
+				z-index: 10;
+			}
+
+			/* Header */
+			header {
+				padding-block: 1rem;
+			}
+			.bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+			.logo {
+				font-weight: 800;
+				font-size: 1.25rem;
+				letter-spacing: -0.02em;
+				color: var(--brand);
+				text-decoration: none;
+			}
+			.logo span {
+				color: var(--accent);
+			}
+			.nav-cta {
+				font-weight: 600;
+				font-size: 0.95rem;
+				color: var(--brand);
+			}
+
+			/* Hero */
+			.hero {
+				padding-block: 2.5rem 3rem;
+			}
+			.eyebrow {
+				display: inline-block;
+				margin: 0 0 1rem;
+				padding: 0.3rem 0.75rem;
+				border-radius: 999px;
+				background: #e6efe9;
+				color: var(--brand);
+				font-size: 0.85rem;
+				font-weight: 600;
+			}
+			h1 {
+				margin: 0 0 1rem;
+				font-size: clamp(2.25rem, 8vw, 4.25rem);
+				line-height: 1.05;
+				letter-spacing: -0.03em;
+				color: var(--brand);
+			}
+			.lede {
+				margin: 0 0 1.75rem;
+				font-size: 1.125rem;
+				color: var(--muted);
+				max-width: 38rem;
+			}
+			.btn {
+				display: inline-block;
+				border: 0;
+				border-radius: 10px;
+				background: var(--accent);
+				color: #fff;
+				font: inherit;
+				font-weight: 700;
+				padding: 0.85rem 1.4rem;
+				text-decoration: none;
+				cursor: pointer;
+				min-height: 48px;
+			}
+			.btn:hover {
+				background: var(--accent-ink);
+			}
+			.btn:focus-visible,
+			input:focus-visible,
+			a:focus-visible {
+				outline: 3px solid #f4b8a6;
+				outline-offset: 2px;
+			}
+			.btn[disabled] {
+				opacity: 0.6;
+				cursor: default;
+			}
+			.langs {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin: 2rem 0 0;
+				padding: 0;
+				list-style: none;
+			}
+			.langs li {
+				padding: 0.3rem 0.65rem;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--surface);
+				font-size: 0.9rem;
+				color: var(--muted);
+			}
+
+			/* Sections */
+			section {
+				padding-block: 3rem;
+			}
+			h2 {
+				margin: 0 0 1.5rem;
+				font-size: clamp(1.6rem, 5vw, 2.25rem);
+				line-height: 1.15;
+				letter-spacing: -0.02em;
+				color: var(--brand);
+			}
+			.benefits {
+				display: grid;
+				gap: 1rem;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			.card {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				padding: 1.5rem;
+			}
+			.card h3 {
+				margin: 0.75rem 0 0.5rem;
+				font-size: 1.2rem;
+				color: var(--brand);
+			}
+			.card p {
+				margin: 0;
+				color: var(--muted);
+			}
+			.icon {
+				display: grid;
+				place-items: center;
+				width: 2.75rem;
+				height: 2.75rem;
+				border-radius: 10px;
+				background: #fde9e2;
+				color: var(--accent-ink);
+				font-weight: 800;
+			}
+
+			/* Pricing + signup */
+			.pricing-grid {
+				display: grid;
+				gap: 1.25rem;
+				align-items: start;
+			}
+			.price-card {
+				border: 2px solid var(--brand);
+			}
+			.plan {
+				margin: 0;
+				font-size: 0.85rem;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--accent-ink);
+			}
+			.price {
+				margin: 0.25rem 0 1rem;
+				font-size: 2.75rem;
+				font-weight: 800;
+				line-height: 1.1;
+				color: var(--brand);
+			}
+			.price small {
+				font-size: 1rem;
+				font-weight: 500;
+				color: var(--muted);
+			}
+			.features {
+				margin: 0 0 1.5rem;
+				padding: 0;
+				list-style: none;
+			}
+			.features li {
+				position: relative;
+				padding: 0.35rem 0 0.35rem 1.6rem;
+				border-top: 1px solid var(--line);
+			}
+			.features li::before {
+				content: '✓';
+				position: absolute;
+				left: 0.2rem;
+				color: var(--ok);
+				font-weight: 700;
+			}
+			.signup h3 {
+				margin: 0 0 0.25rem;
+				font-size: 1.3rem;
+				color: var(--brand);
+			}
+			.signup > p {
+				margin: 0 0 1.25rem;
+				color: var(--muted);
+			}
+			.field {
+				margin-bottom: 1rem;
+			}
+			label {
+				display: block;
+				margin-bottom: 0.35rem;
+				font-weight: 600;
+			}
+			input {
+				display: block;
+				width: 100%;
+				min-height: 48px;
+				padding: 0.7rem 0.85rem;
+				border: 1px solid #b9b4a8;
+				border-radius: 10px;
+				background: #fff;
+				color: var(--ink);
+				font: inherit;
+				font-size: 1rem;
+			}
+			input[aria-invalid='true'] {
+				border-color: var(--error);
+				box-shadow: 0 0 0 1px var(--error);
+			}
+			.error {
+				margin: 0.4rem 0 0;
+				color: var(--error);
+				font-size: 0.9rem;
+				font-weight: 600;
+			}
+			.signup .btn {
+				width: 100%;
+			}
+			.fineprint {
+				margin: 0.75rem 0 0;
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+			.status:empty {
+				display: none;
+			}
+			.status {
+				margin-top: 1rem;
+				padding: 1rem 1.1rem;
+				border-radius: 10px;
+				background: #e3f2e8;
+				color: var(--ok);
+				font-weight: 600;
+			}
+
+			footer {
+				padding-block: 2rem 3rem;
+				border-top: 1px solid var(--line);
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+
+			@media (min-width: 48rem) {
+				.hero {
+					padding-block: 4.5rem 4rem;
+				}
+				section {
+					padding-block: 4rem;
+				}
+				.benefits {
+					grid-template-columns: repeat(3, 1fr);
+					gap: 1.25rem;
+				}
+				.pricing-grid {
+					grid-template-columns: 1fr 1fr;
+					gap: 2rem;
+				}
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				html {
+					scroll-behavior: smooth;
+				}
+			}
+		</style>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<a class="skip" href="#main">Skip to content</a>
+		<header>
+			<div class="wrap bar">
+				<a class="logo" href="/">Versalo<span>.</span></a>
+				<a class="nav-cta" href="#signup">Start free trial</a>
+			</div>
+		</header>
+
+		<main id="main">
+			<div class="wrap hero">
+				<p class="eyebrow">For Shopify store owners</p>
+				<h1>Sell in 30 languages by Friday</h1>
+				<p class="lede">
+					Versalo translates your entire Shopify store — products, collections, checkout and SEO tags —
+					in one click. No developers, no spreadsheets, no waiting on agencies.
+				</p>
+				<a class="btn" href="#signup">Get started for $19/month</a>
+				<ul class="langs" aria-label="A few of the supported languages">
+					<li>Deutsch</li>
+					<li>Español</li>
+					<li>Français</li>
+					<li>日本語</li>
+					<li>Português</li>
+					<li>Italiano</li>
+					<li>Nederlands</li>
+					<li>+23 more</li>
+				</ul>
+			</div>
+
+			<section aria-labelledby="benefits-title">
+				<div class="wrap">
+					<h2 id="benefits-title">Go global without the busywork</h2>
+					<ul class="benefits">
+						<li class="card">
+							<span class="icon" aria-hidden="true">1×</span>
+							<h3>One click, whole store</h3>
+							<p>
+								Connect Versalo and every product page, menu, policy and email template is translated
+								in minutes. New products are picked up automatically.
+							</p>
+						</li>
+						<li class="card">
+							<span class="icon" aria-hidden="true">G</span>
+							<h3>Found on local Google</h3>
+							<p>
+								Each language gets its own URL, translated meta tags and hreflang links, so shoppers in
+								Madrid or Munich find you in their own language.
+							</p>
+						</li>
+						<li class="card">
+							<span class="icon" aria-hidden="true">✎</span>
+							<h3>Your voice, kept</h3>
+							<p>
+								Lock brand names, add a glossary and tweak any line in a visual editor. Machine speed
+								where it's fine, your words where it matters.
+							</p>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<section id="signup" aria-labelledby="pricing-title">
+				<div class="wrap">
+					<h2 id="pricing-title">Simple pricing</h2>
+					<div class="pricing-grid">
+						<div class="card price-card">
+							<p class="plan">Starter</p>
+							<p class="price">$19<small>/month</small></p>
+							<ul class="features">
+								<li>30 languages</li>
+								<li>Up to 50,000 translated words</li>
+								<li>SEO-ready language URLs</li>
+								<li>Visual editor and glossary</li>
+								<li>Cancel anytime</li>
+							</ul>
+						</div>
+
+						<div class="card signup">
+							<h3>Start your 14-day free trial</h3>
+							<p>No credit card required.</p>
+							<form id="signup-form" novalidate>
+								<div class="field">
+									<label for="name">Name</label>
+									<input id="name" name="name" type="text" autocomplete="name" />
+								</div>
+								<div class="field">
+									<label for="email">Work email</label>
+									<input
+										id="email"
+										name="email"
+										type="email"
+										autocomplete="email"
+										inputmode="email"
+									/>
+								</div>
+								<button class="btn" type="submit">Start free trial</button>
+								<p class="fineprint">Starter plan, $19/month after your trial.</p>
+							</form>
+							<div id="signup-status" class="status" role="status" aria-live="polite"></div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="wrap">© 2026 Versalo. A fictional product.</div>
+		</footer>
+
+		<script>
+			declare global {
+				interface Window {
+					dataLayer: Record<string, unknown>[];
+				}
+			}
+			export {};
+
+			const form = document.getElementById('signup-form') as HTMLFormElement;
+			const status = document.getElementById('signup-status') as HTMLDivElement;
+			const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+			const emailInput = form.elements.namedItem('email') as HTMLInputElement;
+			const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+			const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+			let submitted = false;
+
+			function setError(input: HTMLInputElement, message: string) {
+				const id = `${input.id}-error`;
+				let error = document.getElementById(id);
+				if (!error) {
+					error = document.createElement('p');
+					error.id = id;
+					error.className = 'error';
+					input.insertAdjacentElement('afterend', error);
+				}
+				error.textContent = message;
+				input.setAttribute('aria-invalid', 'true');
+				input.setAttribute('aria-describedby', id);
+			}
+
+			function clearError(input: HTMLInputElement) {
+				document.getElementById(`${input.id}-error`)?.remove();
+				input.removeAttribute('aria-invalid');
+				input.removeAttribute('aria-describedby');
+			}
+
+			function validate() {
+				let firstInvalid: HTMLInputElement | null = null;
+				if (nameInput.value.trim() === '') {
+					setError(nameInput, 'Please enter your name.');
+					firstInvalid = nameInput;
+				} else {
+					clearError(nameInput);
+				}
+				if (!EMAIL_RE.test(emailInput.value.trim())) {
+					setError(emailInput, 'Please enter a valid email address, like you@store.com.');
+					firstInvalid ??= emailInput;
+				} else {
+					clearError(emailInput);
+				}
+				return firstInvalid;
+			}
+
+			form.addEventListener('submit', (event) => {
+				event.preventDefault();
+				if (submitted) return;
+
+				const firstInvalid = validate();
+				if (firstInvalid) {
+					firstInvalid.focus();
+					return;
+				}
+
+				// No backend: simulate a successful signup client-side.
+				submitted = true;
+				submitBtn.disabled = true;
+				window.dataLayer.push({ event: 'generate_lead', plan: 'starter' });
+				form.hidden = true;
+				status.textContent = `Thanks, ${nameInput.value.trim()}! Your Starter trial is ready — check your inbox for next steps.`;
+			});
+
+			// Clear an error as soon as the field becomes valid.
+			nameInput.addEventListener('input', () => {
+				if (nameInput.hasAttribute('aria-invalid') && nameInput.value.trim() !== '') clearError(nameInput);
+			});
+			emailInput.addEventListener('input', () => {
+				if (emailInput.hasAttribute('aria-invalid') && EMAIL_RE.test(emailInput.value.trim()))
+					clearError(emailInput);
+			});
+		</script>
 	</body>
 </html>
