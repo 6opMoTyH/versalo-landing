@@ -10,9 +10,9 @@ const ogImage = new URL('/og.png', Astro.site).href;
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<script is:inline>window.dataLayer = window.dataLayer || [];</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
+		<script is:inline>window.dataLayer = window.dataLayer || [];</script>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
 		<meta property="og:type" content="website" />
@@ -26,7 +26,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
 		<meta name="theme-color" content="#0f3d3e" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<style is:inline>
+		<style>
 			:root {
 				--ink: #14201f;
 				--muted: #4b5a58;
@@ -300,7 +300,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
 				border-color: var(--error);
 				box-shadow: 0 0 0 1px var(--error);
 			}
-			.error {
+			.field :global(.error) {
 				margin: 0.4rem 0 0;
 				color: var(--error);
 				font-size: 0.9rem;
@@ -315,7 +315,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
 				color: var(--muted);
 			}
 			.status:empty {
-				display: none;
+				padding: 0;
+				background: none;
 			}
 			.status {
 				margin-top: 1rem;
@@ -467,22 +468,15 @@ const ogImage = new URL('/og.png', Astro.site).href;
 		</footer>
 
 		<script>
-			declare global {
-				interface Window {
-					dataLayer: Record<string, unknown>[];
-				}
-			}
-			export {};
-
-			const form = document.getElementById('signup-form') as HTMLFormElement;
-			const status = document.getElementById('signup-status') as HTMLDivElement;
-			const nameInput = form.elements.namedItem('name') as HTMLInputElement;
-			const emailInput = form.elements.namedItem('email') as HTMLInputElement;
-			const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+			const form = document.getElementById('signup-form');
+			const status = document.getElementById('signup-status');
+			const nameInput = form.elements.namedItem('name');
+			const emailInput = form.elements.namedItem('email');
+			const submitBtn = form.querySelector('button[type="submit"]');
 			const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 			let submitted = false;
 
-			function setError(input: HTMLInputElement, message: string) {
+			function setError(input, message) {
 				const id = `${input.id}-error`;
 				let error = document.getElementById(id);
 				if (!error) {
@@ -496,14 +490,14 @@ const ogImage = new URL('/og.png', Astro.site).href;
 				input.setAttribute('aria-describedby', id);
 			}
 
-			function clearError(input: HTMLInputElement) {
+			function clearError(input) {
 				document.getElementById(`${input.id}-error`)?.remove();
 				input.removeAttribute('aria-invalid');
 				input.removeAttribute('aria-describedby');
 			}
 
 			function validate() {
-				let firstInvalid: HTMLInputElement | null = null;
+				let firstInvalid = null;
 				if (nameInput.value.trim() === '') {
 					setError(nameInput, 'Please enter your name.');
 					firstInvalid = nameInput;
